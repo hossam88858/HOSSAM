@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسام حمدي </title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D08A;
+    --gold-pale: #FDF6E3;
+    --sand: #F5EDD6;
+    --ivory: #FEFAF2;
+    --warm-white: #FFFDF8;
+    --text-dark: #1A1510;
+    --text-mid: #4A3F30;
+    --text-soft: #7A6B55;
+    --text-muted: #A89880;
+    --border: #E8D9BE;
+    --border-soft: #F0E6CF;
+    --teal: #2E7D6E;
+    --teal-light: #EAF5F2;
+    --accent-blue: #1E5A8A;
+    --accent-blue-light: #EBF3FA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* === CURSOR === */
+  .cursor-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(255,253,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    padding: 0.8rem 4rem;
+    box-shadow: 0 2px 20px rgba(201,168,76,0.12);
+  }
+  .nav-logo {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 1.5px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 600px 500px at 80% 20%, rgba(46,125,110,0.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.5;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-content {
+    position: relative;
+    max-width: 700px;
+    animation: heroIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    animation: heroIn 1s 0.1s both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    animation: heroIn 1s 0.15s both;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-title {
+    font-size: 1.3rem;
+    color: var(--text-soft);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    animation: heroIn 1s 0.2s both;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-soft);
+    line-height: 1.9;
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    animation: heroIn 1s 0.25s both;
+  }
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    animation: heroIn 1s 0.3s both;
+  }
+  .contact-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 1.1rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--text-mid);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .contact-pill:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(201,168,76,0.15);
+  }
+  .contact-pill svg { width: 15px; height: 15px; }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    animation: heroIn 1s 0.35s both;
+  }
+  .btn-primary {
+    padding: 0.75rem 2rem;
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: #B8952E;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.35);
+  }
+  .btn-outline {
+    padding: 0.75rem 2rem;
+    background: transparent;
+    color: var(--text-mid);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .hero-visual {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.06;
+    pointer-events: none;
+    animation: rotate 40s linear infinite;
+  }
+  @keyframes rotate {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+  }
+  .hero-stats {
+    position: absolute;
+    left: 4rem;
+    bottom: 4rem;
+    display: flex;
+    gap: 3rem;
+    animation: heroIn 1s 0.5s both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    font-family: 'Tajawal', sans-serif;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* === SECTIONS === */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+  }
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.2;
+  }
+  .section-line {
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin-top: 1rem;
+  }
+
+  /* === ABOUT === */
+  .about-bg { background: var(--ivory); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-text p {
+    font-size: 1rem;
+    line-height: 2;
+    color: var(--text-soft);
+    margin-bottom: 1.2rem;
+  }
+  .about-highlight {
+    background: var(--gold-pale);
+    border-right: 3px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-top: 1.5rem;
+    font-weight: 500;
+  }
+  .about-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .about-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .about-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.12);
+    border-color: var(--gold-light);
+  }
+  .about-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .about-card h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+  }
+  .about-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* === EXPERIENCE === */
+  .timeline { position: relative; }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem;
+    overflow: hidden;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .timeline-item:hover::before { background: var(--gold); }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .timeline-item:hover {
+    border-color: var(--gold-light);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.1);
+  }
+  .timeline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .timeline-period {
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: var(--gold-pale);
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    border: 1px solid rgba(201,168,76,0.25);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .timeline-company {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .timeline-role {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.8rem;
+  }
+  .timeline-points { list-style: none; }
+  .timeline-points li {
+    font-size: 0.86rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+    padding-right: 1.2rem;
+    position: relative;
+    margin-bottom: 0.35rem;
+  }
+  .timeline-points li::before {
+    content: '◆';
+    position: absolute;
+    right: 0;
+    color: var(--gold);
+    font-size: 0.45rem;
+    top: 8px;
+  }
+
+  /* === SKILLS === */
+  .skills-bg { background: var(--ivory); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .skill-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s;
+    cursor: default;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .skill-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .skill-card:hover {
+    border-color: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.1);
+  }
+  .skill-icon {
+    width: 40px; height: 40px;
+    background: var(--gold-pale);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .skill-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  /* === EDUCATION === */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .edu-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .edu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(201,168,76,0.12);
+  }
+  .edu-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .edu-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+  .edu-card p {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .edu-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.3rem 0.9rem;
+    background: var(--gold-pale);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 50px;
+  }
+
+  /* === LANGUAGES === */
+  .lang-section { background: var(--ivory); }
+  .lang-grid {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .lang-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem 3rem;
+    text-align: center;
+    flex: 1;
+    min-width: 200px;
+    transition: all 0.3s;
+  }
+  .lang-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.12);
+    border-color: var(--gold-light);
+  }
+  .lang-flag { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .lang-name { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .lang-level {
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-weight: 600;
+    background: var(--gold-pale);
+    padding: 0.25rem 0.8rem;
+    border-radius: 50px;
+    display: inline-block;
+  }
+
+  /* === CONTACT === */
+  .contact-section {
+    background: var(--text-dark);
+    color: white;
+  }
+  .contact-section .section-tag { color: var(--gold-light); }
+  .contact-section .section-title { color: white; }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .contact-text p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .contact-item:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: rgba(201,168,76,0.4);
+    transform: translateX(-5px);
+  }
+  .contact-item-icon {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-item-icon svg { width: 18px; height: 18px; color: white; }
+  .contact-item-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 2px;
+  }
+  .contact-item-value {
+    font-size: 0.95rem;
+    color: white;
+    font-weight: 500;
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: #0F0C08;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.82rem;
+  }
+  footer span { color: var(--gold); }
+
+  /* === SCROLL REVEAL === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === FLOATING SHAPES === */
+  .float-shape {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.04;
+  }
+
+  /* === SCROLL INDICATOR === */
+  .scroll-indicator {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    z-index: 200;
+    transition: width 0.1s;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .hero { padding: 7rem 2rem 4rem; }
+    .hero h1 { font-size: 2.8rem; }
+    section { padding: 4rem 2rem; }
+    .about-grid, .contact-inner, .edu-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { left: 2rem; gap: 2rem; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0.9rem 1.2rem; }
+    nav.scrolled { padding: 0.7rem 1.2rem; }
+    .nav-logo { font-size: 1.15rem; }
+
+    .hero { padding: 5.5rem 1.4rem 9rem; min-height: 100svh; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero-title { font-size: 1rem; }
+    .hero-desc { font-size: 0.9rem; }
+    .hero-contacts { gap: 0.6rem; }
+    .contact-pill { font-size: 0.78rem; padding: 0.4rem 0.85rem; }
+    .hero-cta { flex-direction: column; gap: 0.7rem; }
+    .btn-primary, .btn-outline { text-align: center; }
+    .hero-stats {
+      left: 1.4rem; right: 1.4rem;
+      bottom: 2.5rem;
+      gap: 0;
+      justify-content: space-around;
+    }
+    .stat-num { font-size: 1.6rem; }
+    .hero-visual { display: none; }
+
+    section { padding: 3rem 1.4rem; }
+    .section-title { font-size: 1.7rem; }
+
+    .about-grid { gap: 1.8rem; }
+    .about-cards { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .about-card { padding: 1rem; }
+    .about-card-icon { font-size: 1.2rem; }
+
+    .timeline-item { padding: 1.1rem 1.2rem; }
+    .timeline-header { gap: 0.5rem; }
+    .timeline-role { font-size: 0.95rem; }
+    .timeline-period { font-size: 0.7rem; padding: 0.2rem 0.6rem; }
+    .timeline-company { font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .timeline-points li { font-size: 0.82rem; }
+
+    .skills-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+    .skill-card { padding: 1rem 1.2rem; }
+
+    .edu-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .edu-card { padding: 1.4rem; }
+
+    .lang-grid { flex-direction: column; gap: 1rem; }
+    .lang-card { padding: 1.4rem; }
+
+    .contact-inner { gap: 2rem; }
+    .contact-item { padding: 0.9rem 1.1rem; }
+
+    .cursor-dot, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="scroll-indicator" id="scrollIndicator"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">حسام <span>حمدي</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">عني</a></li>
+    <li><a href="#experience">الخبرة</a></li>
+    <li><a href="#skills">المهارات</a></li>
+    <li><a href="#education">التعليم</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <svg class="hero-visual" width="600" height="600" viewBox="0 0 600 600">
+    <g stroke="#C9A84C" fill="none" stroke-width="1">
+      <polygon points="300,20 580,160 580,440 300,580 20,440 20,160"/>
+      <polygon points="300,60 540,180 540,420 300,540 60,420 60,180"/>
+      <polygon points="300,100 500,200 500,400 300,500 100,400 100,200"/>
+      <circle cx="300" cy="300" r="180"/>
+      <circle cx="300" cy="300" r="120"/>
+      <line x1="20" y1="160" x2="580" y2="440"/>
+      <line x1="580" y1="160" x2="20" y2="440"/>
+      <line x1="300" y1="20" x2="300" y2="580"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">متاح للفرص الجديدة</div>
+    <h1>حسام<br><span class="accent">حمدي</span></h1>
+    <p class="hero-title">مهندس مساحة · خبير عقاري</p>
+    <p class="hero-desc">أكثر من ٢٠ عاماً من الخبرة في المساحة الهندسية والمشاريع العقارية، مع خلفية احترافية متينة في إدارة العمليات والمبيعات.</p>
+    <div class="hero-contacts">
+      <a class="contact-pill" href="tel:01145600613">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 5.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012.31 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.06 6.06l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        01145600613
+      </a>
+      <a class="contact-pill" href="mailto:hossam555az@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        hossam555az@gmail.com
+      </a>
+      <a class="contact-pill" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        الخصوص، القليوبية
+      </a>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">تواصل معي</a>
+      <a href="#experience" class="btn-outline">استعرض خبرتي</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+    <!-- <div class="stat-num">+٢٠</div>
+      <div class="stat-label">سنة خبرة</div> -->
+    </div>
+    <div class="stat">
+      <div class="stat-num">٥</div>
+      <div class="stat-label">شركات رائدة</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">١٠٠+</div>
+      <div class="stat-label">مشروع منجز</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-bg" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-header">
+        <span class="section-tag">عني</span>
+        <h2 class="section-title">الجمع بين الدقة التقنية<br>وفن البيع</h2>
+        <div class="section-line"></div>
+      </div>
+      <p>أنا مهندس مساحة محترف بخلفية تقنية عميقة في تحليل الأراضي والمخططات العقارية، مدعومة بتدريب احترافي متخصص في مجال المبيعات.</p>
+      <p>عبر مسيرتي المهنية الممتدة لأكثر من عشرين عاماً، اكتسبت فهماً شاملاً للسوق العقاري من الجذور، بدءاً من العمل الميداني وصولاً إلى إدارة العمليات والتفاوض على الصفقات.</p>
+      <div class="about-highlight">
+        🎯 أسعى الآن للانتقال إلى دور مبيعات عقارية مباشرة، مستثمراً خلفيتي التقنية النادرة وكفاءتي في بناء علاقات موثوقة مع العملاء.
+      </div>
+    </div>
+    <div class="about-cards reveal" style="transition-delay: 0.15s">
+      <div class="about-card">
+        <div class="about-card-icon">🗺️</div>
+        <h4>مساحة هندسية</h4>
+        <p>خبرة عميقة في المسح الميداني وتحديد الحدود والمخططات</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🤝</div>
+        <h4>مبيعات عقارية</h4>
+        <p>مهارات تفاوض وإتمام صفقات مدعومة بفهم تقني للأصول</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">📐</div>
+        <h4>AutoCAD & GPS</h4>
+        <p>إتقان برامج المساحة الحديثة وأجهزة Total Station</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">📊</div>
+        <h4>إدارة المشاريع</h4>
+        <p>تنسيق بين الأقسام وضمان التسليم في المواعيد المحددة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-tag">المسيرة المهنية</span>
+    <h2 class="section-title">الخبرة العملية</h2>
+    <div class="section-line"></div>
+  </div>
+  <div style="max-width: 680px;">
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">مساعد مدير</div>
+          <div class="timeline-period">2024 — الحاضر</div>
+        </div>
+        <div class="timeline-company">ماندرين كويدر</div>
+        <ul class="timeline-points">
+          <li>دعم المدير في تنسيق عمليات الشركة اليومية والإشراف على سير العمل</li>
+          <li>المتابعة مع العملاء وإعداد التقارير الدورية للإدارة</li>
+          <li>التنسيق بين الأقسام لضمان تسليم المشاريع في الموعد المحدد</li>
+          <li>المشاركة في اجتماعات التفاوض ودعم صفقات البيع</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">فني مساحة أول</div>
+          <div class="timeline-period">2014 — 2017</div>
+        </div>
+        <div class="timeline-company">حسن علا</div>
+        <ul class="timeline-points">
+          <li>إجراء المسح الميداني وتحديد الحدود وحساب المساحات بدقة عالية</li>
+          <li>إعداد المخططات والتقارير التقنية المرتبطة بالعقارات</li>
+          <li>التنسيق مع الجهات الحكومية لاستخراج تصاريح البناء والتوثيق</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">فني مساحة</div>
+          <div class="timeline-period">2011 — 2014</div>
+        </div>
+        <div class="timeline-company">بالمهيلز</div>
+        <ul class="timeline-points">
+          <li>تنفيذ أعمال المساحة الهندسية للمشاريع السكنية والتجارية</li>
+          <li>استخدام أجهزة المساحة الحديثة (Total Station, GPS) لضمان الدقة</li>
+          <li>التعاون مع فرق الهندسة المدنية في مراحل التخطيط والتنفيذ</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">فني مساحة</div>
+          <div class="timeline-period">2006 — 2011</div>
+        </div>
+        <div class="timeline-company">كورت يارد</div>
+        <ul class="timeline-points">
+          <li>المساهمة في مشاريع المساحة الكبرى بدقة وكفاءة</li>
+          <li>إعداد الوثائق التقنية ومتابعة التغييرات الميدانية</li>
+          <li>بناء مهارات التواصل مع العملاء والمقاولين في بيئة العمل الميداني</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-role">فني مساحة</div>
+          <div class="timeline-period">2002 — 2006</div>
+        </div>
+        <div class="timeline-company">شركة درة — مشروع إدرس</div>
+        <ul class="timeline-points">
+          <li>العمل على مشاريع تطوير عقاري ومسح الأراضي</li>
+          <li>التعامل مع مخططات هندسية ضخمة وترجمتها إلى بيانات ميدانية دقيقة</li>
+          <li>اكتساب أساس قوي في فهم قيمة الأصول العقارية والتخطيط العمراني</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-bg" id="skills">
+  <div class="section-header reveal">
+    <span class="section-tag">الكفاءات</span>
+    <h2 class="section-title">المهارات الأساسية</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">🤝</div><div class="skill-name">التفاوض وإتمام الصفقات العقارية</div></div>
+    <div class="skill-card"><div class="skill-icon">👥</div><div class="skill-name">بناء علاقات طويلة الأمد مع العملاء</div></div>
+    <div class="skill-card"><div class="skill-icon">📈</div><div class="skill-name">تحليل السوق العقاري وتقييم الأصول</div></div>
+    <div class="skill-card"><div class="skill-icon">📐</div><div class="skill-name">قراءة وتفسير المخططات الهندسية</div></div>
+    <div class="skill-card"><div class="skill-icon">⏰</div><div class="skill-name">إدارة الوقت والأولويات</div></div>
+    <div class="skill-card"><div class="skill-icon">💬</div><div class="skill-name">التواصل الفعّال والإقناع</div></div>
+    <div class="skill-card"><div class="skill-icon">🗂️</div><div class="skill-name">مهارات الإدارة ودعم اتخاذ القرار</div></div>
+    <div class="skill-card"><div class="skill-icon">🖥️</div><div class="skill-name">AutoCAD وبرامج المساحة</div></div>
+    <div class="skill-card"><div class="skill-icon">📡</div><div class="skill-name">أجهزة GPS و Total Station</div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-tag">التأهيل</span>
+    <h2 class="section-title">التعليم والتدريب</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <h3>دبلوم فني مساحة</h3>
+      <p>تخصص أعمال المساحة الهندسية — أساس أكاديمي متين في علوم المساحة والهندسة المدنية.</p>
+      <span class="edu-tag">شهادة أكاديمية</span>
+    </div>
+    <div class="edu-card reveal" style="transition-delay: 0.1s">
+      <div class="edu-icon">🏆</div>
+      <h3>كورس احترافي في المبيعات</h3>
+      <p>تدريب شامل في استراتيجيات البيع وإدارة العملاء وإتمام الصفقات العقارية باحترافية عالية.</p>
+      <span class="edu-tag">تدريب مهني</span>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="lang-section" id="languages">
+  <div class="section-header reveal">
+    <span class="section-tag">التواصل</span>
+    <h2 class="section-title">اللغات</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="lang-grid">
+    <div class="lang-card reveal">
+      <div class="lang-flag">AR</div>
+      <div class="lang-name">العربية</div>
+      <div class="lang-level">اللغة الأم</div>
+    </div>
+    <div class="lang-card reveal" style="transition-delay: 0.1s">
+      <div class="lang-flag">EG</div>
+      <div class="lang-name">الإنجليزية</div>
+      <div class="lang-level">مستوى جيد</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <div class="section-header">
+        <span class="section-tag">التواصل</span>
+        <h2 class="section-title">هل أنت مهتم بالتعاون؟</h2>
+        <div class="section-line"></div>
+      </div>
+      <p>إذا كنت تبحث عن متخصص يجمع بين الخبرة التقنية العميقة في القطاع العقاري ومهارات البيع الاحترافية، فأنا هنا ومستعد للحديث.</p>
+      <p>لا تتردد في التواصل معي لأي فرصة أو استفسار.</p>
+    </div>
+    <div class="contact-items">
+      <a class="contact-item" href="tel:01145600613">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 5.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012.31 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.06 6.06l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">الهاتف</div>
+          <div class="contact-item-value">01145600613</div>
+        </div>
+      </a>
+      <a class="contact-item" href="mailto:hossam555az@gmail.com">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">البريد الإلكتروني</div>
+          <div class="contact-item-value">hossam555az@gmail.com</div>
+        </div>
+      </a>
+      <div class="contact-item" style="cursor: default;">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">الموقع</div>
+          <div class="contact-item-value">الخصوص، القليوبية، مصر</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2025 — <span>حسام حمدي</span></p>
+</footer>
+
+<script>
+  // Cursor
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx+'px'; dot.style.top = my+'px'; });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx+'px';
+    ring.style.top = ry+'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .about-card, .skill-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.transform = 'translate(-50%,-50%) scale(1.6)'; ring.style.opacity = '0.3'; dot.style.transform = 'translate(-50%,-50%) scale(0.6)'; });
+    el.addEventListener('mouseleave', () => { ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '0.6'; dot.style.transform = 'translate(-50%,-50%) scale(1)'; });
+  });
+
+  // Scroll progress
+  const scrollBar = document.getElementById('scrollIndicator');
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    scrollBar.style.width = pct + '%';
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .timeline-item, .skill-card').forEach((el, i) => {
+    if(el.classList.contains('skill-card')) { el.style.transitionDelay = (i % 9) * 0.07 + 's'; }
+    observer.observe(el);
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Counter animation
+  function animateCounters() {
+    document.querySelectorAll('.stat-num').forEach(el => {
+      el.style.opacity = '1';
+    });
+  }
+  setTimeout(animateCounters, 800);
+
+  // Typed effect for hero title
+  const heroTitle = document.querySelector('.hero-title');
+  const titles = ['مهندس مساحة · خبير عقاري', 'استشاري عقارات · خبير تقني'];
+  let ti = 0;
+  setInterval(() => {
+    ti = (ti + 1) % titles.length;
+    heroTitle.style.opacity = '0';
+    setTimeout(() => { heroTitle.textContent = titles[ti]; heroTitle.style.opacity = '1'; }, 400);
+  }, 4000);
+  heroTitle.style.transition = 'opacity 0.4s';
+</script>
+
+</body>
+</html>
